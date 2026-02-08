@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promise Day 🤍</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Patrick Hand', cursive;
+    background:radial-gradient(circle at top,#f6f1ea,#e7e1d8);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:#2f2a26;
+    overflow:hidden;
+}
+
+/* soft opening */
+.container{
+    animation:fadeIn 1.8s ease forwards;
+    opacity:0;
+    transform:translateY(12px);
+}
+@keyframes fadeIn{
+    to{opacity:1;transform:translateY(0);}
+}
+
+.wrapper{
+    max-width:420px;
+    width:100%;
+    text-align:center;
+}
+
+.title{
+    font-size:24px;
+    margin-bottom:6px;
+}
+.subtitle{
+    font-size:14px;
+    opacity:.6;
+    margin-bottom:18px;
+}
+
+/* letter paper */
+.letter{
+    background:#fffdf8;
+    border-radius:18px;
+    padding:24px 22px;
+    max-height:65vh;
+    overflow-y:auto;
+    line-height:1.9;
+    font-size:18px;
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.12),
+        inset 0 0 0 1px rgba(0,0,0,.04);
+    animation:paperFloat 4s ease-in-out infinite;
+}
+@keyframes paperFloat{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-4px);}
+}
+
+/* scrollbar */
+.letter::-webkit-scrollbar{width:6px;}
+.letter::-webkit-scrollbar-thumb{
+    background:#d4cfc6;border-radius:10px;
+}
+
+/* signature */
+.signature{
+    margin-top:18px;
+    text-align:right;
+    font-size:20px;
+    opacity:.85;
+}
+
+/* footer */
+.footer{
+    font-size:12px;
+    opacity:.5;
+    margin-top:14px;
+}
+
+/* calming particles */
+.particle{
+    position:fixed;
+    bottom:-10px;
+    width:4px;
+    height:4px;
+    background:#c9c1b6;
+    border-radius:50%;
+    opacity:.3;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+}
+@keyframes floatUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="wrapper">
+        <div class="title">Promise Day 🤍</div>
+        <div class="subtitle">for Vaish</div>
+
+        <div class="letter" id="letterText"></div>
+
+        <div class="footer">(scroll slowly)</div>
+    </div>
+</div>
+
+<script>
+const promiseLetter = `
+Dear Vaish,<br><br>
+
+Well ik I am not like those tall and handsome boiz,
+aur na hi kisi ke man of dreams ki tarah dikhta hoon.
+Ik sabka ek type ka man hota hai,
+maybe main waisa nahi hoon.<br><br>
+
+Childish hoon,
+emotional hoon,
+dumb hoon,
+assurance maangta rehta hoon…
+aur shayad utna attractive bhi nahi hoon.<br><br>
+
+Kabhi kabhi khud ko dekh ke lagta hai
+tum deserve karti ho someone more good looking,
+more mature.<br><br>
+
+Idk tum mere baare mein kya sochti ho,
+but I love you so much.<br><br>
+
+Aur haan,
+I know love is not everything
+(current situation dekh ke duniya bhi wahi lagti hai),
+but achha banna padega… banna hi padega.<br><br>
+
+Promises pe mujhe ab bharosa nahi raha.
+Log kar toh dete hain,
+par aaj kal promises bas kahin suni baatein lagti hain.<br><br>
+
+Mujhe khud promises pasand nahi,
+isko zid samajh lo,
+necessity samajh lo,
+ya jarurat samajh lo.<br><br>
+
+Kyuki khud ke liye main utna achha nahi ban paaya,
+par tere liye ban saku,
+tujhe comfortable rakh saku,
+aur jaisa tujhe pasand hai
+waisa ban saku.<br><br>
+
+<<<<333333
+
+<div class="signature">— Neih</div>
+`;
+
+document.getElementById("letterText").innerHTML = promiseLetter;
+
+/* particles */
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=10+Math.random()*10+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),20000);
+},600);
+</script>
+
+</body>
+</html>
